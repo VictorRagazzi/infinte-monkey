@@ -1,0 +1,37 @@
+# x=-80 z=-288 raio=20 golens=10 ticks=10000 semente=20261231
+# mobsAtivos=true
+# enxuto=true
+# monstros=true dificuldade=NORMAL
+# creeper=24
+# zombie=24
+# skeleton=24
+# spider=24
+# enderman=2
+inicioTick,fimTick,duracao,desfecho,causa,atacante,chuvaNaMorte,x0,y0,z0,x1,y1,z1,distancia2,precipitacao
+0,1055,1055,MORREU,arrow,skeleton,false,-159,64,-358,-154,65,-385,754,RAIN
+1055,1504,449,MORREU,mob,spider,false,-141,64,-255,-130,64,-257,125,RAIN
+0,1594,1594,MORREU,mob,spider,false,-50,74,-312,-45,75,-302,125,RAIN
+0,1730,1730,MORREU,mob,spider,false,-159,64,-221,-134,64,-247,1301,RAIN
+1504,1973,469,MORREU,arrow,skeleton,false,-112,65,-221,-99,69,-229,233,RAIN
+0,2002,2002,MORREU,mob,spider,false,-130,64,-228,-138,65,-239,185,RAIN
+0,2367,2367,MORREU,arrow,skeleton,false,-171,64,-364,-150,66,-386,925,RAIN
+0,3046,3046,MORREU,mob,spider,false,-171,64,-226,-150,64,-266,2041,RAIN
+2367,3309,942,MORREU,explosion.player,creeper,false,-135,64,-358,-116,67,-347,482,RAIN
+0,3400,3400,MORREU,mob,spider,false,-19,72,-263,-36,75,-289,965,RAIN
+3400,3564,164,MORREU,mob,spider,false,-145,67,-277,-146,67,-276,2,RAIN
+1594,3882,2288,MORREU,mob,spider,false,-121,70,-274,-143,68,-278,500,RAIN
+3046,5327,2281,MORREU,arrow,skeleton,false,-133,65,-364,-152,64,-389,986,RAIN
+0,6624,6624,MORREU,explosion.player,creeper,false,-145,67,-329,-189,66,-315,2132,RAIN
+1730,8834,7104,MORREU,mob,spider,false,-34,67,-332,-35,73,-300,1025,RAIN
+8834,9384,550,MORREU,explosion.player,creeper,false,10,71,-288,18,71,-285,73,RAIN
+3882,9976,6094,MORREU,mob,spider,false,-92,68,-345,-47,76,-299,4141,RAIN
+0,10000,10000,INCOMPLETO,,,false,-39,64,-395,33,68,-368,5913,RAIN
+0,10000,10000,INCOMPLETO,,,false,-43,64,-381,-14,68,-340,2522,RAIN
+1973,10000,8027,INCOMPLETO,,,false,-174,64,-229,-96,70,-284,9109,RAIN
+2002,10000,7998,INCOMPLETO,,,false,13,67,-332,27,66,-362,1096,RAIN
+3309,10000,6691,INCOMPLETO,,,false,-137,71,-304,-136,71,-295,82,RAIN
+3564,10000,6436,INCOMPLETO,,,false,-7,55,-276,-10,53,-276,9,RAIN
+5327,10000,4673,INCOMPLETO,,,false,-72,68,-360,-72,69,-348,144,RAIN
+6624,10000,3376,INCOMPLETO,,,false,-95,70,-301,-132,70,-319,1693,RAIN
+9384,10000,616,INCOMPLETO,,,false,-19,64,-249,-33,70,-246,205,RAIN
+9976,10000,24,INCOMPLETO,,,false,-132,72,-305,-132,72,-305,0,RAIN
