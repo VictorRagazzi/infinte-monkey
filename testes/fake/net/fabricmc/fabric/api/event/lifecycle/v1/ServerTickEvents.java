@@ -1,0 +1,3 @@
+package net.fabricmc.fabric.api.event.lifecycle.v1;
+public final class ServerTickEvents { public static final net.fabricmc.fabric.api.event.Event<EndTick> END_SERVER_TICK = net.fabricmc.fabric.api.event.Event.novo();
+ public interface EndTick { void onEndTick(net.minecraft.server.MinecraftServer s); } }

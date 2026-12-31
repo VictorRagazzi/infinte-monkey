@@ -1,0 +1,17 @@
+{
+	"schemaVersion": 1,
+	"id": "macaco-infinito",
+	"version": "1.0.0",
+	"name": "Macaco Infinito",
+	"description": "Passa bilhões de anos num mundo sem jogador e mostra se o Minecraft se zera sozinho. Comando: /macaco",
+	"authors": ["Torugo"],
+	"license": "MIT",
+	"environment": "*",
+	"entrypoints": { "main": ["macaco.MacacoInfinitoMod"] },
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.4",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}
