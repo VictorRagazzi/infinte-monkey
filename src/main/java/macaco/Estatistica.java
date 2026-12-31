@@ -52,7 +52,8 @@ class Estatistica {
 
     record VidaMedida(boolean morreu, String causa, boolean chuva) { }
 
-    record EncontroMedido(String desfecho, boolean golemMorreuNaExplosao, int profundidade) { }
+    /** chuva = choveu em algum momento do encontro; esses ficam fora das contas. */
+    record EncontroMedido(String desfecho, boolean golemMorreuNaExplosao, int profundidade, boolean chuva) { }
 
     /** Quantos bonecos vivos no começo de cada chuva ainda estavam vivos no fim dela. */
     static class Chuvas {
@@ -164,15 +165,16 @@ class Estatistica {
         return l;
     }
 
-    static List<String> resumoCreeper(List<EncontroMedido> encontros, long golemTicks, double densidade, double densidadeNoMeio,
+    static List<String> resumoCreeper(List<EncontroMedido> todos, long golemTicks, double densidade, double densidadeNoMeio,
                                       double raio, long ticks, long ticksComChuva, double ticksPorSegundo) {
         List<String> l = new ArrayList<>();
         l.add(inicioDoResumo(ticks, ticksComChuva, ticksPorSegundo));
+        List<EncontroMedido> encontros = todos.stream().filter(e -> !e.chuva()).toList();
         long total = encontros.size();
         long terminados = encontros.stream().filter(e -> !e.desfecho().equals("INCOMPLETO")).count();
         long explosoes = encontros.stream().filter(e -> e.desfecho().equals("EXPLODIU")).count();
         long mortos = encontros.stream().filter(EncontroMedido::golemMorreuNaExplosao).count();
-        l.add(String.format(Locale.ROOT, "Encontros: %d (%d terminados) em %d golem-ticks", total, terminados, golemTicks));
+        l.add(String.format(Locale.ROOT, "Encontros no seco: %d (%d terminados) em %d golem-ticks; com chuva, fora da conta: %d", total, terminados, golemTicks, todos.size() - total));
         l.add(String.format(Locale.ROOT, "Creepers por coluna medidos: %.3g na área toda, %.3g no terço do meio", densidade, densidadeNoMeio));
         if (golemTicks == 0 || densidade <= 0) l.add("ticksEntreEncontros: sem dados");
         else if (total == 0) l.add(String.format(Locale.ROOT, "ticksEntreEncontros: NÃO MEDIDO, nenhum encontro. Só dá para dizer que é maior que %.3g",
@@ -181,6 +183,9 @@ class Estatistica {
             double[] ic = garwood(total);
             l.add(String.format(Locale.ROOT, "ticksEntreEncontros = %.4g (IC 95%%: %.4g a %.4g), %d encontros", ticksEntreEncontros(densidade, raio, golemTicks, total),
                     ticksEntreEncontros(densidade, raio, golemTicks, ic[1]), ticksEntreEncontros(densidade, raio, golemTicks, ic[0]), total));
+            // os creepers que chegam perto explodem e o meio esvazia; com a densidade de lá a conta é mais justa
+            if (densidadeNoMeio > 0) l.add(String.format(Locale.ROOT, "ticksEntreEncontros com a densidade do meio = %.4g (IC 95%%: %.4g a %.4g)", ticksEntreEncontros(densidadeNoMeio, raio, golemTicks, total),
+                    ticksEntreEncontros(densidadeNoMeio, raio, golemTicks, ic[1]), ticksEntreEncontros(densidadeNoMeio, raio, golemTicks, ic[0])));
         }
         l.add(chance("chanceExplodirNoEncontro", explosoes, terminados));
         l.add(chance("chanceGolemMorrerNaExplosao", mortos, explosoes));

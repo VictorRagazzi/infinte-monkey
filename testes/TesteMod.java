@@ -105,7 +105,7 @@ public class TesteMod {
         int antes = eu.ditos.size(); cmd("macaco medir parar"); List<String> csv = csvNoFim(antes);
         csv.forEach(System.out::println); eu.ditos.stream().skip(antes).forEach(System.out::println);
         certo(csv.stream().anyMatch(t -> t.contains(",SEPAROU,false,")), "encontro que acaba por separação");
-        certo(csv.stream().anyMatch(t -> t.contains(",EXPLODIU,true,") && t.contains(",-1,") == false && t.matches(".*,3,[0-9.]+$")), "explosão: golem morreu, cratera de 3");
+        certo(csv.stream().anyMatch(t -> t.contains(",EXPLODIU,true,") && t.contains(",-1,") == false && t.matches(".*,3,[0-9.]+,false$")), "explosão: golem morreu, cratera de 3");
         certo(csv.stream().anyMatch(t -> t.contains(",CREEPER_MORREU,false,")), "creeper que morre de outro jeito não conta como explosão");
     }
     static void medir(MacacoInfinitoMod mod) throws Exception {
