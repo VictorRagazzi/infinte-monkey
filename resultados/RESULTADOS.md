@@ -1,68 +1,83 @@
-# Resultados (parcial)
+# Resultados
 
-**Nenhuma medição nova foi feita.** A rede da sessão na nuvem bloqueou o Fabric e a Mojang, então o jogo não abriu. Aqui está só o que dava para fazer sem ele: testes com o servidor falso, revisão do código, releitura dos CSVs que já estavam no repositório e simulações.
+Medido no Minecraft 26.4.1 real, em servidor sem jogador, com mobs sempre ativos e no modo `enxuto`. **Um lugar só:** x=-80 z=-288, raio 20, semente 20261231.
 
-## Ambiente
+**Resposta curta:** com os números medidos, no mundo de exemplo, metade das simulações zera até **56 bilhões de anos**. Com os chutes antigos eram 6,2 bilhões. Isso só vale se surgir 1 abóbora esculpida nova por ano, o que não existe no jogo. Sem isso (`fechado`), 0 de 1000 zeraram em 1e15 anos.
 
-- Java 25: ok. Gradle 9.9.4: ok.
-- `./gradlew build`: falha ao baixar o plugin `fabric-loom` de `maven.fabricmc.net` (403 da rede).
-- Também recusados: `meta.fabricmc.net`, `piston-meta.mojang.com`, `launchermeta.mojang.com`, `piston-data.mojang.com`, `libraries.minecraft.net`, `resources.download.minecraft.net`.
-- `testes/rodar.sh`: tudo certo, com Java 25.
+Vários parâmetros continuam sendo chute (lista no fim). Leia 56 bilhões como ordem de grandeza do modelo, não como previsão.
 
 ## Parâmetros
 
-Tudo em um lugar só (x=-80 z=-288). "Piloto" = os CSVs `golem-20261231-162252`: um teste de 15000 ticks, raio 12, com monstros e no modo enxuto.
+| Parâmetro | Chute | Medido | IC 95% | Eventos |
+|---|---|---|---|---|
+| saltoDaAbobora | 60 | **83,4** | 81,9 a 85,0 | 6614 largadas |
+| chancePerderAbobora | 0,10 | **0,0223** | 0,0191 a 0,0261 | 151 perdas em 6765 |
+| difusaoDoGolem, sem monstros, 16 mil ticks | 0,1 | **0,048** | 0,042 a 0,056 | 243 bonecos |
+| difusaoDoGolem, com monstros, 16 mil ticks | 0,1 | 0,035 | 0,026 a 0,044 | 88 bonecos |
+| vidaDoGolemDias, seco, com monstros | 20 | **1,04** | 0,91 a 1,20 | 209 mortes |
+| vidaDoGolemDias, seco, sem monstros | 20 | 14,4 | 11,2 a 18,9 | 60 mortes (abaixo da meta) |
+| sobreviver a uma chuva, sem monstros | 0 no motor | 0,19 | 0,14 a 0,25 | 35 em 188, 5 chuvas |
+| sobreviver a uma chuva, com monstros | 0 no motor | 0,05 | 0,01 a 0,17 | 2 em 39, 4 chuvas |
+| ticksEntreEncontros | 2000 | **1595** | 1278 a 2004 | 108 encontros |
+| chanceExplodirNoEncontro | 0,5 | **0,944** | 0,90 a 0,98 | 102 em 108 |
+| chanceGolemMorrerNaExplosao | 0,9 | **0,618** | 0,55 a 0,69 | 63 em 102 |
 
-| Parâmetro | Chute | Medido | IC 95% | Eventos | Situação |
-|---|---|---|---|---|---|
-| saltoDaAbobora | 60 | 68,0 | 65,8 a 70,0 | 2771 largadas | Enderman sem passear; falta repetir ativo |
-| chancePerderAbobora | 0,10 | 0,0072 | 0,0046 a 0,0110 | 20 perdas em 2791 | idem; todas por afogamento |
-| difusaoDoGolem, sem monstros | 0,1 | 0,045 | não calculado | 38 bonecos | piloto anterior, valor do TAREFA.md |
-| difusaoDoGolem, com monstros | 0,1 | 0,056 (idade 8000) | 0,044 a 0,067 | 39 bonecos | piloto |
-| vidaDoGolemDias, seco, com monstros | 20 | 0,67 | 0,48 a 0,96 | 35 mortes | piloto; abaixo da meta de 100 |
-| ticksEntreEncontros | 2000 | não medido | | 0 encontros | ver revisão, item 1 |
-| chanceExplodirNoEncontro | 0,5 | não medido | | 0 encontros | |
-| chanceGolemMorrerNaExplosao | 0,9 | não medido | | 0 encontros | |
-| sobreviver a uma chuva | | não medido | | nenhuma chuva completa | |
+Em **negrito**, o que foi para `macaco-infinito.properties`. Os três do creeper têm intervalo reamostrado por rodada (27 rodadas). Nos outros, o intervalo trata cada mob como independente; como eles dividem terreno e hora, a incerteza real é maior.
 
-Os intervalos tratam cada boneco como independente. Eles dividem a mesma área e a mesma hora, então a incerteza real é maior.
+Abóbora: a perda é 0,45% se a viagem começa no seco e 10% se começa chovendo. Uma viagem dura em média 6900 ticks. 1,1% saíram da área, então o salto pode ser um pouco maior.
 
-Causas das 35 mortes no seco: flecha de esqueleto 15, zumbi 8, creeper 6, fogo 2, aranha 2, afogado 2. Depois que começou a chover, 3472 bonecos morreram na água, vivendo em média 165 ticks.
+## Escolhas que mudam o resultado
 
-Não há `macaco-infinito.properties` novo: ele só repetiria `medido-com-jogador-perto.properties`.
+- **Creeper, rodadas curtas:** usei 27 rodadas de 40 mil ticks (`creeper-curtas/`). Nas três longas, de 800 mil, os creepers perto dos bonecos explodem, os outros ficam longe e nada os renova. Elas deram 4959 ticks, 0,54 e 0,72, com 73 encontros. Decidi pelas curtas depois de ver duas longas, por esse defeito. Mesmo nas curtas o meio tem menos creepers que a área toda.
+- **Primeira rodada de creeper descartada** (`creeper-20261231-194705.csv`): contava como encontro o boneco reposto na chuva ao lado de um creeper.
+- **Vida com monstros:** o teste repõe na hora o zumbi e o esqueleto que queimam de dia, então 1,04 pode ser curto demais. As mortes também variaram de 79 a 3 por 100 mil ticks.
+- **Difusão sem monstros:** tem mais bonecos. Com monstros, só sobram para medir os que ficaram em cantos protegidos.
 
 ## Simulações
 
-1e15 anos, 1000 vezes, semente 20261231, **no mundo de exemplo** (o `mundo.txt` real ainda não existe). Como não há jar, rodei a mesma classe do jar (`macaco.Terminal`) compilada direto.
+`java -jar macaco-infinito-1.0.0.jar 1e15 vezes=1000 semente=20261231`, no **mundo de exemplo**: o `mundo.txt` real ainda não existe. Esse mundo não tem terreno, então a chuva não entra na vida do boneco.
 
-| Valores | renovavel | fechado |
+| Valores | renovavel: metade zera até | fechado |
 |---|---|---|
-| Antigos (só chutes) | 1000 de 1000; metade até 6,2 bilhões de anos | 0 de 1000 |
-| `medido-com-jogador-perto.properties` | 1000 de 1000; metade até 397 milhões | 0 de 1000 |
-| Os mesmos, com vidaDoGolemDias=0,67 do piloto | 1000 de 1000; metade até 121 bilhões | 0 de 1000 |
+| Antigos | 6,2 bilhões de anos | 0 de 1000 |
+| **Novos** | **56 bilhões** | 0 de 1000 |
 
-- `fechado` com 0 em 1000: a chance é menor que 0,3%.
-- `renovavel` supõe 1 abóbora nova por ano, o que não existe no jogo.
-- A vida do boneco sozinha muda o resultado umas 300 vezes. Medi-la bem importa mais do que refazer a abóbora.
-- O mundo de exemplo não tem terreno, então a chuva não entra nessas contas.
+Em `renovavel`, 1000 de 1000 zeraram nos dois casos. Em `fechado`, 0 em 1000 quer dizer chance menor que 0,3%.
 
-## Revisão do código (lido, não rodado no jogo)
+Trocando um valor de cada vez, em `renovavel`:
 
-1. **`medir creeper` com muitos bonecos esvazia o meio.** Creeper novo não nasce a menos de 24 blocos de um boneco. Com 60 bonecos e raio 12, isso cobre 99% da área onde eles nascem (com raio 20, 87%). Isso pode explicar o piloto com zero encontros, que por isso não serve de limite. Com raio 20 e 10 bonecos a cobertura cai para 29%; com 5, 16%.
-2. **Uma explosão perto de vários bonecos conta várias vezes** em `chanceExplodirNoEncontro` e no total de explosões. O intervalo sai estreito demais. Menos bonecos também reduz isso.
-3. **A cratera não é `blocosPorExplosao`.** O teste dá a coluna mais cavada, no solo da superfície. O motor quer o quanto o poço avança, na pedra.
-4. **Possível viés no nascimento:** `seco()` exige ar, então recusa colunas com grama alta ou camada de neve. Os bonecos deixam neve por onde andam, e os lugares aceitos podem ir mudando. Conferir no jogo.
-5. **Monstros repostos na hora:** zumbi e esqueleto queimam de dia e são trocados em seguida, de dia ou de noite. A vida medida com `monstros` pode sair curta demais.
-6. Não achei erro nas fórmulas de difusão, Wilson, Garwood e `ticksEntreEncontros`, nem na detecção de explosão.
+| Troca | Metade zera até |
+|---|---|
+| vidaDoGolemDias 0,91 / 1,20 (pontas do intervalo) | 80 / 39 bilhões |
+| vidaDoGolemDias 14,4 (sem monstros) | 0,94 bilhão |
+| difusaoDoGolem 0,035 (com monstros) | 97 bilhões |
+| creeper das rodadas longas | 53 bilhões |
+
+A vida do boneco é o que mais pesa.
 
 ## Onde o jogo contraria o `Motor.java`
 
-- **Viagem do Enderman:** 5 a 8 mil ticks, não 2000. Quase não muda o resultado: a espera até alguém pegar a abóbora é de uns 11 milhões de ticks.
-- **Vida do boneco com monstros:** muito menor que 20 dias, mesmo sem chuva (piloto, com a ressalva 5).
-- **Altura:** 39% das abóboras largadas terminam mais de 8 blocos abaixo do início. O modelo é 2D e ignora isso.
+- **Chuva:** o motor mata todo boneco na primeira chuva. No jogo, 5% a 19% sobrevivem.
+- **Altura:** 47% das abóboras largadas terminam mais de 8 blocos abaixo do início. O modelo é 2D.
+- **Viagem do Enderman:** cerca de 6900 ticks, não 2000. Quase não muda o resultado: a espera até alguém pegar a abóbora é de uns 11 milhões de ticks.
+- **Difusão:** cai com a idade (0,057 aos 8 mil ticks, 0,040 aos 32 mil). O boneco não anda totalmente à toa: o terreno o segura.
 
-O `LEIAME.md` e o `TAREFA.md` dizem que golem e creeper nunca rodaram no jogo, mas há CSVs dos dois em `medicoes/`. O do creeper está vazio e sem resumo; não sei se rodou até o fim.
+## Defeitos corrigidos no mod
 
-## Falta
+1. Mobs só nasciam em colunas de ar. A neve deixada pelos bonecos esgotava os lugares, e a medição do golem parava.
+2. Encontros com chuva inflavam a conta do creeper. Agora ficam fora, com uma coluna `chuva` no CSV.
 
-Com a rede liberada: os passos 2 e 3 inteiros. Sugestão para `creeper`: raio 20 e no máximo 10 bonecos. O teste do dragão continua para depois.
+As medições de abóbora e golem usam a correção 1; as de creeper em que me baseei usam as duas.
+
+## O que não deu para medir
+
+- **Continuam chute:** fracaoNaSuperficie, raioDoPoco, blocosPorExplosao, chanceCairNoPortalPorTick, tudo que acontece no End e anosReaisPorAboboraNova. A cratera teve em média 3,4 blocos na coluna mais funda, mas em solo de superfície, não na pedra do portal.
+- **Dragão:** precisa de você no End.
+- **Outros biomas:** a área medida é toda de chuva. Neve, deserto e montanha podem dar outros números.
+- **Modo completo:** só um piloto pequeno. As medições longas são todas `enxuto`.
+
+## Arquivos
+
+- `macaco-infinito.properties`: os valores novos.
+- `medicoes/`: um CSV por medição. `creeper-exposicao.csv` traz os golem-ticks de cada rodada de creeper; `nuvem-piloto/` são os testes curtos, anteriores às correções.
+- Os `medido-*.properties` são de antes desta sessão.

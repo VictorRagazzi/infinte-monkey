@@ -2,7 +2,7 @@
 
 Mod Fabric para Minecraft Java 26.4.x. Mede o seu mundo, passa milhares ou trilhões de anos e mostra só os acontecimentos.
 
-**Estado:** o motor da simulação foi testado. A parte que conversa com o Minecraft foi testada contra um servidor de mentira com as mesmas assinaturas (`testes/`), mas ainda não foi aberta no jogo de verdade.
+**Estado:** o motor da simulação foi testado. Os três `/macaco medir` rodaram num servidor 26.4.1 de verdade (veja `resultados/RESULTADOS.md`). Os outros comandos só foram testados contra um servidor de mentira com as mesmas assinaturas (`testes/`).
 
 ## Instalar
 

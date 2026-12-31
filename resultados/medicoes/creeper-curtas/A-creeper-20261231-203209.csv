@@ -1,0 +1,30 @@
+# x=-120 z=-328 raio=20 golens=10 ticks=40000 semente=20261231
+# mobsAtivos=true
+# enxuto=true
+# raioDoEncontro=10.0 raioDaSeparacao=16.0 dificuldade=NORMAL
+# creeper=24
+inicioTick,fimTick,desfecho,golemMorreuNaExplosao,golemX,golemY,golemZ,creeperX,creeperY,creeperZ,profundidade,distanciaMinima,chuva
+1139,1278,EXPLODIU,true,-105,70,-250,-101,69,-248,4,2.7,false
+3218,3442,GOLEM_MORREU,false,-49,73,-231,-48,75,-236,-1,5.1,true
+3451,3640,GOLEM_MORREU,false,-42,75,-235,-43,76,-238,-1,2.8,true
+3899,3929,GOLEM_MORREU,false,-48,75,-234,-42,76,-236,-1,6.0,true
+4380,4410,GOLEM_MORREU,false,-41,76,-239,-43,75,-235,-1,4.7,true
+5297,5343,GOLEM_MORREU,false,-52,72,-229,-56,73,-238,-1,9.9,true
+6688,6697,GOLEM_MORREU,false,-48,75,-247,-49,75,-238,-1,9.7,true
+8552,8606,EXPLODIU,false,-54,72,-229,-56,67,-226,3,1.2,true
+8729,8735,GOLEM_MORREU,false,-204,67,-305,-211,67,-311,-1,9.8,true
+8807,8837,GOLEM_MORREU,false,-210,67,-313,-212,67,-310,-1,3.1,true
+9582,9585,GOLEM_MORREU,false,-228,68,-306,-226,63,-298,-1,9.9,true
+9964,9994,GOLEM_MORREU,false,-221,64,-299,-217,66,-300,-1,3.9,true
+10917,10947,GOLEM_MORREU,false,-215,64,-303,-223,65,-306,-1,8.1,true
+11227,11257,GOLEM_MORREU,false,-219,63,-311,-219,64,-303,-1,6.6,true
+11236,11266,GOLEM_MORREU,false,-225,65,-313,-219,64,-302,-1,9.7,true
+11546,11576,GOLEM_MORREU,false,-217,65,-301,-209,68,-304,-1,7.6,true
+11863,11893,GOLEM_MORREU,false,-194,66,-309,-197,66,-314,-1,4.1,true
+12247,12248,GOLEM_MORREU,false,-206,68,-307,-199,66,-313,-1,10.0,true
+12605,12635,GOLEM_MORREU,false,-213,66,-308,-205,68,-305,-1,7.7,true
+12698,12728,GOLEM_MORREU,false,-202,67,-307,-205,67,-307,-1,2.5,true
+12911,12941,GOLEM_MORREU,false,-199,66,-318,-201,66,-317,-1,3.1,true
+13628,13658,GOLEM_MORREU,false,-197,64,-335,-200,64,-332,-1,4.6,true
+13814,13844,GOLEM_MORREU,false,-208,65,-331,-202,64,-334,-1,6.4,true
+14535,14565,GOLEM_MORREU,false,-226,66,-332,-227,65,-337,-1,4.0,true
