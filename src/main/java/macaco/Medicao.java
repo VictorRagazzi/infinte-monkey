@@ -31,6 +31,7 @@ import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.gamerules.GameRules;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.phys.AABB;
@@ -265,7 +266,7 @@ abstract class Medicao {
         return null;
     }
 
-    /** Uma coluna sorteada na área inteira, ou null se caiu na água, na lava ou num lugar apertado. */
+    /** Uma coluna sorteada na área inteira, ou null se caiu na água, na lava ou num lugar apertado (grama e camada de neve servem). */
     BlockPos secoNaArea() {
         return seco(primeiroBloco(pedido.x()) + sorteio.nextInt(lado()), primeiroBloco(pedido.z()) + sorteio.nextInt(lado()));
     }
@@ -274,9 +275,12 @@ abstract class Medicao {
         int y = nivel.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z);
         if (!nivel.getBlockState(new BlockPos(x, y - 1, z)).getFluidState().isEmpty()) return null;
         // 3 blocos de ar: o Enderman tem quase 3 de altura
-        for (int i = 0; i < 3; i++) if (!nivel.getBlockState(new BlockPos(x, y + i, z)).isAir()) return null;
+        for (int i = 0; i < 3; i++) if (!daParaFicar(nivel.getBlockState(new BlockPos(x, y + i, z)))) return null;
         return new BlockPos(x, y, z);
     }
+
+    /** Ar, grama ou camada de neve. Os bonecos deixam neve por onde andam: exigir ar esgotava os lugares. */
+    private static boolean daParaFicar(BlockState b) { return b.isAir() || b.canBeReplaced() && b.getFluidState().isEmpty(); }
 
     /** Cria um mob marcado no lugar. antes = ajustes feitos antes de entrar no mundo. */
     <T extends Mob> T soltar(EntityType<T> tipo, BlockPos lugar, Consumer<T> antes) {

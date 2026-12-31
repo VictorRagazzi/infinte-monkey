@@ -85,6 +85,14 @@ public class TesteMod {
         eu.ditos.stream().skip(antes).forEach(System.out::println);
         certo(eu.ditos.stream().skip(antes).anyMatch(t -> t.contains("sobreviver a uma chuva = 0.6667")) && golens().isEmpty() && creepers().isEmpty(), "sobrevivência à chuva 2 de 3, e limpa tudo");
     }
+    /** Os bonecos deixam camadas de neve: com o chão todo coberto ainda tem de haver lugar para nascer. */
+    static void nascerNaNeve(MacacoInfinitoMod mod) throws Exception {
+        novo(); ticks(1); ServerLevel o = s.overworld();
+        for (int x = -30; x <= 30; x++) for (int z = -30; z <= 30; z++) o.por(x, 64, z, "Block{minecraft:snow}");
+        comecar(mod, "macaco medir golem 0 0 4 3 100");
+        certo(golens().size() == 3 && golens().stream().allMatch(g -> g.getY() == 64), "golem nasce em cima de camada de neve");
+        cmd("macaco medir parar");
+    }
     static void medirCreeper(MacacoInfinitoMod mod) throws Exception {
         novo(); ticks(1); ServerLevel o = s.overworld();
         comecar(mod, "macaco medir creeper 0 0 8 1 200");
@@ -159,6 +167,7 @@ public class TesteMod {
         medir(mod);
         ativosEEnxuto(mod);
         medirGolem(mod);
+        nascerNaNeve(mod);
         medirCreeper(mod);
         System.out.println("TUDO CERTO");
     }
