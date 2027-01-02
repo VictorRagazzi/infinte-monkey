@@ -120,7 +120,7 @@ No terreno real das seeds (teste abaixo), o modo sem descer deu 543 a 653 explos
 
 | Seed | Mob | Entraram | Chance por tick | IC 95% (por poço) | Mortes no poço |
 |---|---|---|---|---|---|
-| **74334** | boneco | 12 | **2,5e-4** | 1,3e-4 a 3,6e-4 | 30 afogados |
+| **74334** | boneco | 12 | **2,5e-4** | 1,3e-4 a 3,6e-4 | 28 afogados |
 | **74334** | creeper | 3 | **8,4e-5** | 0 a 2,1e-4 | 504 da queda |
 | 71382 | boneco | 5 | 5,6e-5 | 0 a 1,3e-4 | 1008 na lava |
 | 71382 | creeper | 3 | 3,7e-5 | 0 a 1,1e-4 | 900 na lava e 64 queimados |
