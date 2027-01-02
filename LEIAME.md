@@ -2,7 +2,7 @@
 
 Mod Fabric para Minecraft Java 26.4.x. Mede o seu mundo, passa milhares ou trilhões de anos e mostra só os acontecimentos.
 
-**Estado:** o motor da simulação foi testado. Os três `/macaco medir` rodaram num servidor 26.4.1 de verdade (veja `resultados/RESULTADOS.md`). Os outros comandos só foram testados contra um servidor de mentira com as mesmas assinaturas (`testes/`).
+**Estado:** o motor da simulação foi testado. Os três `/macaco medir` rodaram num servidor 26.4.1 de verdade (veja `resultados/RESULTADOS.md`). `varrer`, `simular`, `mundo` e `completarportal` também rodaram no jogo. Os outros comandos só foram testados contra um servidor de mentira com as mesmas assinaturas (`testes/`).
 
 ## Instalar
 
@@ -33,6 +33,8 @@ Mod Fabric para Minecraft Java 26.4.x. Mede o seu mundo, passa milhares ou trilh
 | `/macaco medir golem x z raio golens ticks [monstros]` | mede quanto o boneco anda e quanto vive |
 | `/macaco medir creeper x z raio golens ticks` | mede encontros com creepers e explosões |
 | `/macaco medir parar` | para a medição, limpa e grava o que tem |
+| `/macacofim tiros golens endermans ticks [plataforma]` | mede cristais, dragão e vida do boneco no End. **Estraga o End: só em mundo de teste** |
+| `/macacofim cavar vezes` | mede a escavação em pedra. **Estraga o terreno perto de 0 0** |
 
 Sem abrir o jogo (Java 21 ou mais novo): `java -jar macaco-infinito-1.0.0.jar 2bilhoes`.
 Para usar o mundo medido no jogo: acrescente `mundo=caminho/macaco-infinito/mundo.txt`. O mod grava esse arquivo a cada simulação.
