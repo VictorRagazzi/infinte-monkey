@@ -2,21 +2,15 @@
 
 Medido no Minecraft 26.4.1 real, em servidor sem jogador, com mobs sempre ativos e no modo `enxuto`. **Um lugar só:** x=-80 z=-288, raio 20, semente 20261231.
 
-**Resposta curta:** depende quase só da distância entre a neve e o portal, e de uma hipótese que não existe no jogo (1 abóbora esculpida nova por ano). Com ela e os números medidos, metade das simulações zera até:
+**Resposta curta:** na melhor seed que achei, **74334**, metade das simulações zera até **2,2 bilhões de anos**. Isso depende de uma hipótese que não existe no jogo: 1 abóbora esculpida nova por ano. Sem ela (`fechado`), nada zerou em 1000 simulações de 1e15 anos.
 
 | Mundo | Metade zera até |
 |---|---|
-| Seed 4021 (neve em cima do portal, portal completado por comando) | 10 bilhões na conta do modelo, **mas no jogo não zera assim** (veja o aviso) |
-| Mundo de exemplo (neve a uns 200 blocos) | 118 bilhões |
-| Mundo do usuário (neve a uns 1.800 blocos) | nunca, na prática: 0 de 1000 em 1e15 anos |
+| **Seed 74334** (neve, posto e portal perto; caminho no End) | **2,2 bilhões de anos** |
+| Mundo de exemplo (neve a uns 200 blocos) | 136 bilhões |
+| Mundo do usuário (neve a uns 1.800 blocos) | 0 de 1000 em 1e15 anos |
 
-**Aviso sobre a 4021:** no End dela há um vazio de uns 14 blocos entre a plataforma de chegada e a ilha. De 112 bonecos soltos na plataforma, nenhum chegou à ilha e 97 caíram no vazio. O motor ignora isso e põe todos na ilha. Uma seed com caminho no End está sendo conferida.
-
-Sem a abóbora nova (`fechado`), nenhum deles zerou em 1000 simulações de 1e15 anos.
-
-No mundo de exemplo, só com os valores da superfície, são 56 bilhões. Com os chutes antigos eram 6,2 bilhões. Isso só vale se surgir 1 abóbora esculpida nova por ano, o que não existe no jogo. Sem isso (`fechado`), 0 de 1000 zeraram em 1e15 anos.
-
-Vários parâmetros continuam sendo chute (lista no fim). Leia 56 bilhões como ordem de grandeza do modelo, não como previsão.
+Leia como ordem de grandeza do modelo, não como previsão. Nas seeds, o portal foi completado por comando: nascer com 12 olhos tem chance de 1 em 1 trilhão. O chute que mais pesa agora é `chanceCairNoPortalPorTick`: se for 10 vezes menor, a 74334 vai a 67 bilhões.
 
 ## Parâmetros
 
@@ -53,7 +47,7 @@ Abóbora: a perda é 0,45% se a viagem começa no seco e 10% se começa chovendo
 |---|---|---|
 | Antigos | 6,2 bilhões de anos | 0 de 1000 |
 | Novos, só superfície | 56 bilhões | 0 de 1000 |
-| **Novos, com escavação e End** | **118 bilhões** | |
+| **Novos, com escavação e End** | **136 bilhões** | |
 
 Em `renovavel`, 1000 de 1000 zeraram nos dois casos. Em `fechado`, 0 em 1000 quer dizer chance menor que 0,3%.
 
@@ -68,27 +62,37 @@ Trocando um valor de cada vez, em `renovavel`:
 
 A vida do boneco é o que mais pesa.
 
-## Seed 4021
+## Busca de seeds
 
-Achada com o gerador do próprio jogo: em 20 mil seeds (1001 a 21000), 815 combinações de posto, fortaleza e neve a até 500 blocos entre si. Montando os postos peça por peça, 395 têm a peça das abóboras (`seeds.csv`; posições calculadas, só a 4021 foi conferida por completo no terreno). No jogo, com `/macaco varrer` (`mundo-seed-4021.txt`):
+Feita com o gerador do próprio jogo, em 120 mil seeds. A seed precisa ter, ao mesmo tempo:
 
-- portal em x=1051 y=44 z=1126, com 14 blocos até a superfície;
-- 1.899 lugares com neve livre, inclusive em cima do portal;
-- 4 abóboras no posto, perto de x=650 z=1340, a uns 440 blocos;
-- 87% dos chunks são de neve, onde a chuva não mata o boneco.
+1. encosta ou pico nevado a até 48 blocos do portal (bosque nevado e `ice_spikes` não deram neve livre nas que gerei);
+2. posto de saqueadores a até 500 blocos, com a peça das abóboras;
+3. caminho entre a plataforma onde se chega no End e a ilha (o boneco de neve é imune a queda, então pode cair, mas não atravessa o vazio).
 
-O portal **não** nasceu completo: usei `/macaco completarportal`. Nascer com 12 olhos tem chance de 1 em 1 trilhão por portal.
+Passaram 75 (`seeds.csv`). A coluna `conferida` diz quais gerei no jogo. Simulações com os valores finais, `1e15 vezes=1000 semente=20261231`, `renovavel`; 1000 de 1000 zeraram em todas:
 
-`1e15 vezes=1000 semente=20261231`, `renovavel`; 1000 de 1000 zeraram em todos:
+| Seed | Abóboras | Lugares com neve livre | Blocos acima do portal | Metade zera até |
+|---|---|---|---|---|
+| **74334** | 4 | 2208 | 54 | **2,2 bilhões** |
+| 8657 | 2 | 2986 | 68 | 2,6 bilhões |
+| 97700 | 2 | 1106 | 78 | 2,6 bilhões |
+| 71382 | 2 | 752 | 19 | 3,0 bilhões |
+| 41339 | 2 | 1016 | 43 | 8,9 bilhões |
+| 51959 | 6 | 3809 | 35 | 19,8 bilhões |
 
-| Valores | Metade zera até |
+Trocando um valor de cada vez na 74334:
+
+| Troca | Metade zera até |
 |---|---|
-| Chutes antigos | 5,9 bilhões de anos |
-| Medidos na superfície | 4,7 bilhões |
-| + escavação em pedra, 0,25 / 0,079 | 4,7 / 4,8 bilhões |
-| + End medido (abaixo) | 9,9 / 10,0 bilhões |
+| chanceCairNoPortalPorTick 10 vezes menor | 67 bilhões |
+| 1 abóbora nova a cada 100 anos | 224 bilhões |
+| chance do cristal 10 vezes menor (pilares altos) | 2,9 bilhões |
+| escavação de 0,079 em vez de 0,25 | 2,3 bilhões |
 
-Com a chance do cristal 10 vezes menor (3,4e-8), por causa dos pilares altos, a metade vai a 13,6 bilhões. Com o portal raso e a neve em cima, a escavação quase não pesa.
+Na 74334, o portal fica em x=903 y=34 z=-1914 e as abóboras perto de x=680 y=90 z=-1927. Comandos: `/macaco varrer 782 -1905 13`, `/macaco completarportal`, `/macaco simular 1trilhao`. Varredura salva em `mundo-seed-74334.txt`.
+
+**Seeds descartadas:** a 4021 tem neve e portal raso, e o modelo dá 11 bilhões, mas no End dela há um vazio de uns 14 blocos e nenhum de 112 bonecos chegou à ilha. A 16233 e a 19610 não têm neve livre.
 
 ## Mundo do usuário
 
@@ -107,21 +111,31 @@ O chute era 2. O valor real depende de quanto os creepers descem no buraco, o qu
 
 ## End
 
-`/macacofim tiros`, com 70 Endermans e o dragão criado pelas rotinas do próprio jogo, sem jogador. Cristais quebrados e bonecos mortos são repostos. Duas ilhas com 60 bonecos: B completou 500 mil ticks; A foi cortada pelo meu limite de tempo perto de 235 mil, sem o resumo final.
+`/macacofim tiros`, com 70 Endermans e o dragão criado pelas rotinas do próprio jogo, sem jogador. Cristais quebrados e bonecos mortos são repostos. Três ilhas com 60 bonecos: B completou 500 mil ticks, 4021 completou 200 mil, e A foi cortada pelo meu limite de tempo perto de 235 mil, sem o resumo final.
 
 | Parâmetro | Chute | Medido | Base |
 |---|---|---|---|
-| vidaDoGolemNoEndDias | 36500 | **7,9** (7,0 a 9,0) | 232 mortes, 196 pelo dragão |
-| chanceBolaAcertarCristal | 1e-7 | **3,4e-7** (1,2e-7 a 7,4e-7) | 6 cristais quebrados, média dos 8 sem grade |
-| chanceDragaoPertoDaExplosao | 2e-4 | **1e-4** | 287 em 3 milhões, só na ilha B |
+| vidaDoGolemNoEndDias | 36500 | **8,1** (7,2 a 9,1) | 290 mortes |
+| chanceBolaAcertarCristal | 1e-7 | **4,0e-7** (1,8e-7 a 7,6e-7) | 9 cristais quebrados, média dos 8 sem grade |
+| chanceDragaoPertoDaExplosao | 2e-4 | **8,5e-5** | 355 em 4,2 milhões, ilhas B e 4021 |
 
-Os valores do cristal estão na unidade do motor, que supõe 1 bola por segundo por boneco. Na ilha B, a média foi de 0,11 bola por segundo.
+Os intervalos tratam cada evento como independente. O valor do cristal está na unidade do motor, que supõe 1 bola por segundo por boneco; na ilha B a média foi de 0,11.
 
 **O End ainda é otimista no modelo:**
 
-- **Altura do cristal:** 5 das 6 quebras foram no pilar mais baixo (topo 76) e 1 no de 91. Nos de 94 ou mais e nos 2 com grade não houve nenhuma. O motor usa a mesma chance para todos, mas os mais altos devem demorar muito mais.
-- **Chegada:** quem cai no portal aparece numa plataforma longe do centro. Passaram de x=60 rumo à ilha 4 de 29 bonecos no mundo A e 0 de 123 no B; muitos caem no vazio. O motor põe todos na ilha. A primeira rodada da plataforma, com 40 bonecos juntos, foi descartada: 8.231 mortes por esmagamento.
-- O End da própria seed 4021 está sendo medido agora.
+- **Altura do cristal:** 8 das 9 quebras foram no pilar mais baixo (topo 76) e 1 no de 91. Nos de 94 ou mais e nos 2 com grade não houve nenhuma. O motor usa a mesma chance para todos.
+- **Chegada:** quem cai no portal aparece numa plataforma longe do centro, e o motor põe todos na ilha. Bonecos que passaram de x=60 rumo à ilha:
+
+| Seed | Caminho previsto | Chegaram |
+|---|---|---|
+| 16233 | sim | 45 de 53 |
+| 74334 | sim | 14 de 29 |
+| 71382 | sim | 11 de 27 |
+| 20261231 (A) | sim, caindo | 4 de 29 |
+| 777 (B) | não | 0 de 123 |
+| 4021 | não | 0 de 112 |
+
+Vários ainda estavam vivos e a caminho quando o teste acabou. A primeira rodada da plataforma, com 40 bonecos juntos, foi descartada: 8.231 mortes por esmagamento.
 
 ## Onde o jogo contraria o `Motor.java`
 
@@ -147,5 +161,6 @@ As medições de abóbora e golem usam a correção 1; as de creeper em que me b
 ## Arquivos
 
 - `macaco-infinito.properties`: os valores novos.
-- `medicoes/`: um CSV por medição. `creeper-exposicao.csv` traz os golem-ticks de cada rodada de creeper; `nuvem-piloto/` são os testes curtos, anteriores às correções.
+- `seeds.csv` e `mundo-seed-*.txt`: a busca e as varreduras das seeds.
+- `medicoes/`: um CSV por medição; `fim/` é o End. `creeper-exposicao.csv` traz os golem-ticks de cada rodada de creeper; `nuvem-piloto/` são os testes curtos, anteriores às correções.
 - Os `medido-*.properties` são de antes desta sessão.
