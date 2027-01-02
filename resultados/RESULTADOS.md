@@ -95,6 +95,8 @@ Trocando um valor de cada vez na 74334:
 
 Na 74334, o portal fica em x=903 y=34 z=-1914 e as abóboras perto de x=680 y=90 z=-1927. Comandos: `/macaco varrer 782 -1905 13`, `/macaco completarportal`, `/macaco simular 1trilhao`. Varredura salva em `mundo-seed-74334.txt`.
 
+**Conferido no jogo:** num mundo novo com essa seed, varrido no cliente do usuário com os valores medidos, `/macaco chance 1trilhao` deu 1000 de 1000, metade até 35,5 bilhões de anos (35,2 no terminal). Isso confirma a varredura e a conta, não as hipóteses do modelo.
+
 **Seeds descartadas:** a 4021 tem neve e portal raso, e o modelo dá 181 bilhões, mas no End dela há um vazio de uns 14 blocos e nenhum de 112 bonecos chegou à ilha. A 16233 e a 19610 não têm neve livre.
 
 ## Mundo do usuário
