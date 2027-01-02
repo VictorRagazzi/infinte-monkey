@@ -2,15 +2,15 @@
 
 Medido no Minecraft 26.4.1 real, em servidor sem jogador, com mobs sempre ativos e no modo `enxuto`. **Um lugar só:** x=-80 z=-288, raio 20, semente 20261231.
 
-**Resposta curta:** na melhor seed que achei, **74334**, metade das simulações zera até **2,2 bilhões de anos**. Isso depende de uma hipótese que não existe no jogo: 1 abóbora esculpida nova por ano. Sem ela (`fechado`), nada zerou em 1000 simulações de 1e15 anos.
+**Resposta curta:** na melhor seed que achei, **74334**, metade das simulações zera até **cerca de 30 bilhões de anos** (11 a 206 bilhões nas pontas da medição da queda no portal). Isso depende de uma hipótese que não existe no jogo: 1 abóbora esculpida nova por ano. Sem ela (`fechado`), nada zerou em 1000 simulações de 1e15 anos.
 
 | Mundo | Metade zera até |
 |---|---|
-| **Seed 74334** (neve, posto e portal perto; caminho no End) | **2,2 bilhões de anos** |
-| Mundo de exemplo (neve a uns 200 blocos) | 136 bilhões |
+| **Seed 74334** (neve, posto e portal perto; caminho no End) | **cerca de 30 bilhões de anos** |
+| Mundo de exemplo (neve a uns 200 blocos) | 2,2 trilhões |
 | Mundo do usuário (neve a uns 1.800 blocos) | 0 de 1000 em 1e15 anos |
 
-Leia como ordem de grandeza do modelo, não como previsão. Nas seeds, o portal foi completado por comando: nascer com 12 olhos tem chance de 1 em 1 trilhão. O chute que mais pesa agora é `chanceCairNoPortalPorTick`: se for 10 vezes menor, a 74334 vai a 67 bilhões.
+Leia como ordem de grandeza do modelo, não como previsão. Nas seeds, o portal foi completado por comando: nascer com 12 olhos tem chance de 1 em 1 trilhão. Antes de medir a queda no portal, a conta da 74334 dava 2,2 bilhões.
 
 ## Parâmetros
 
@@ -47,11 +47,12 @@ Abóbora: a perda é 0,45% se a viagem começa no seco e 10% se começa chovendo
 |---|---|---|
 | Antigos | 6,2 bilhões de anos | 0 de 1000 |
 | Novos, só superfície | 56 bilhões | 0 de 1000 |
-| **Novos, com escavação e End** | **136 bilhões** | |
+| Novos, com escavação e End | 136 bilhões | |
+| **Novos, com a queda no portal** | **2,2 trilhões** | |
 
-Em `renovavel`, 1000 de 1000 zeraram nos dois casos. Em `fechado`, 0 em 1000 quer dizer chance menor que 0,3%.
+Em `renovavel`, 1000 de 1000 zeraram em todos os casos. Em `fechado`, 0 em 1000 quer dizer chance menor que 0,3%.
 
-Trocando um valor de cada vez, em `renovavel`:
+Trocando um valor de cada vez, em `renovavel`, a partir dos 56 bilhões:
 
 | Troca | Metade zera até |
 |---|---|
@@ -74,25 +75,27 @@ Passaram 75 (`seeds.csv`). A coluna `conferida` diz quais gerei no jogo. Simula�
 
 | Seed | Abóboras | Lugares com neve livre | Blocos acima do portal | Metade zera até |
 |---|---|---|---|---|
-| **74334** | 4 | 2208 | 54 | **2,2 bilhões** |
-| 8657 | 2 | 2986 | 68 | 2,6 bilhões |
-| 97700 | 2 | 1106 | 78 | 2,6 bilhões |
-| 71382 | 2 | 752 | 19 | 3,0 bilhões |
-| 41339 | 2 | 1016 | 43 | 8,9 bilhões |
-| 51959 | 6 | 3809 | 35 | 19,8 bilhões |
+| **74334** | 4 | 2208 | 54 | **35 bilhões** |
+| 8657 | 2 | 2986 | 68 | 40 bilhões |
+| 97700 | 2 | 1106 | 78 | 41 bilhões |
+| 71382 | 2 | 752 | 19 | 48 bilhões |
+| 41339 | 2 | 1016 | 43 | 142 bilhões |
+| 51959 | 6 | 3809 | 35 | 313 bilhões |
+
+Todas usam a queda no portal medida na 74334. Na 71382, com os valores medidos nela mesma, a metade vai a 367 bilhões, por causa da lava.
 
 Trocando um valor de cada vez na 74334:
 
 | Troca | Metade zera até |
 |---|---|
-| chanceCairNoPortalPorTick 10 vezes menor | 67 bilhões |
-| 1 abóbora nova a cada 100 anos | 224 bilhões |
-| chance do cristal 10 vezes menor (pilares altos) | 2,9 bilhões |
-| escavação de 0,079 em vez de 0,25 | 2,3 bilhões |
+| chanceCairNoPortalPorTick no chute antigo (0,001) | 2,2 bilhões |
+| 1 abóbora nova a cada 100 anos | 3,5 trilhões |
+| chance do cristal 10 vezes menor (pilares altos) | 37 bilhões |
+| escavação de 0,079 em vez de 0,25 | 35 bilhões |
 
 Na 74334, o portal fica em x=903 y=34 z=-1914 e as abóboras perto de x=680 y=90 z=-1927. Comandos: `/macaco varrer 782 -1905 13`, `/macaco completarportal`, `/macaco simular 1trilhao`. Varredura salva em `mundo-seed-74334.txt`.
 
-**Seeds descartadas:** a 4021 tem neve e portal raso, e o modelo dá 11 bilhões, mas no End dela há um vazio de uns 14 blocos e nenhum de 112 bonecos chegou à ilha. A 16233 e a 19610 não têm neve livre.
+**Seeds descartadas:** a 4021 tem neve e portal raso, e o modelo dá 181 bilhões, mas no End dela há um vazio de uns 14 blocos e nenhum de 112 bonecos chegou à ilha. A 16233 e a 19610 não têm neve livre.
 
 ## Mundo do usuário
 
@@ -108,6 +111,23 @@ Portal com 12 olhos, 4 abóboras e 1.241 lugares com neve livre, mas a neve mais
 | no ponto mais baixo aonde se desce dali | 0,25 | 0,16 a 0,42 |
 
 O chute era 2. O valor real depende de quanto os creepers descem no buraco, o que não medi. Neve e terra, que também cobrem o portal, cedem mais fácil que pedra.
+
+No terreno real das seeds (teste abaixo), o modo sem descer deu 543 a 653 explosões para 54 blocos e 182 a 255 para 19, isto é, cerca de 0,09 por explosão. Com metade das explosões descendo, 108 a 273 e 50 a 192.
+
+## Queda no portal
+
+`/macacofim queda`: abre o poço sobre o portal com explosões e mantém 60 mobs soltos num raio de 24 blocos. 8 poços por linha, 40 mil ticks cada. A chance é o número de entradas dividido pelo tempo que os mobs passariam nas 9 colunas do portal, pela densidade entre 12 e 24 blocos. O chute era 1e-3.
+
+| Seed | Mob | Entraram | Chance por tick | IC 95% (por poço) | Mortes no poço |
+|---|---|---|---|---|---|
+| **74334** | boneco | 12 | **2,5e-4** | 1,3e-4 a 3,6e-4 | 30 afogados |
+| **74334** | creeper | 3 | **8,4e-5** | 0 a 2,1e-4 | 504 da queda |
+| 71382 | boneco | 5 | 5,6e-5 | 0 a 1,3e-4 | 1008 na lava |
+| 71382 | creeper | 3 | 3,7e-5 | 0 a 1,1e-4 | 900 na lava e 64 queimados |
+
+- São poucas entradas, sobretudo de creeper: a incerteza é grande.
+- O motor usa um número só para os dois mobs. Separando boneco (2,5e-4) e creeper (8,4e-5) numa cópia do motor, a 74334 dá 30 bilhões; nas pontas, 11 (3,6e-4 e 2,1e-4) e 206 bilhões (1,3e-4 e 2e-5, pois com 0 creepers nunca zera). O `macaco-infinito.properties` traz 1,45e-4, a média geométrica, que dá 35 bilhões. Não mexi no `Motor.java`.
+- Cair no poço não é entrar no portal: muitos mobs caem no poço e param numa borda, na água ou na lava, sem tocar o portal.
 
 ## End
 
@@ -153,7 +173,7 @@ As medições de abóbora e golem usam a correção 1; as de creeper em que me b
 
 ## O que não deu para medir
 
-- **Continuam chute:** fracaoNaSuperficie, raioDoPoco, chanceCairNoPortalPorTick, vidaDoCreeperNoEndDias, areaDaIlhaDoEnd, dificuldadeCristalComGrade e anosReaisPorAboboraNova.
+- **Continuam chute:** fracaoNaSuperficie, raioDoPoco, vidaDoCreeperNoEndDias, areaDaIlhaDoEnd, dificuldadeCristalComGrade e anosReaisPorAboboraNova.
 - **Morte do dragão:** ninguém viu o dragão morrer por creepers; só medi com que frequência uma explosão o alcançaria.
 - **Outros biomas:** a área medida é toda de chuva. Neve, deserto e montanha podem dar outros números.
 - **Modo completo:** só um piloto pequeno. As medições longas são todas `enxuto`.
