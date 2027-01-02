@@ -6,9 +6,11 @@ Medido no Minecraft 26.4.1 real, em servidor sem jogador, com mobs sempre ativos
 
 | Mundo | Metade zera até |
 |---|---|
-| Seed 4021 (neve em cima do portal, portal completado por comando) | **cerca de 10 bilhões de anos** |
+| Seed 4021 (neve em cima do portal, portal completado por comando) | 10 bilhões na conta do modelo, **mas no jogo não zera assim** (veja o aviso) |
 | Mundo de exemplo (neve a uns 200 blocos) | 118 bilhões |
 | Mundo do usuário (neve a uns 1.800 blocos) | nunca, na prática: 0 de 1000 em 1e15 anos |
+
+**Aviso sobre a 4021:** no End dela há um vazio de uns 14 blocos entre a plataforma de chegada e a ilha. De 112 bonecos soltos na plataforma, nenhum chegou à ilha e 97 caíram no vazio. O motor ignora isso e põe todos na ilha. Uma seed com caminho no End está sendo conferida.
 
 Sem a abóbora nova (`fechado`), nenhum deles zerou em 1000 simulações de 1e15 anos.
 
