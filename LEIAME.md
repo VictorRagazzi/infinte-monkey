@@ -35,6 +35,7 @@ Mod Fabric para Minecraft Java 26.4.x. Mede o seu mundo, passa milhares ou trilh
 | `/macaco medir parar` | para a medição, limpa e grava o que tem |
 | `/macacofim tiros golens endermans ticks [plataforma]` | mede cristais, dragão e vida do boneco no End. **Estraga o End: só em mundo de teste** |
 | `/macacofim cavar vezes` | mede a escavação em pedra. **Estraga o terreno perto de 0 0** |
+| `/macacofim queda x y z pocos ticks golem\|creeper` | abre poços até o portal em x y z e conta quem entra nele. **Estraga o terreno: só em mundo de teste** |
 
 Sem abrir o jogo (Java 21 ou mais novo): `java -jar macaco-infinito-1.0.0.jar 2bilhoes`.
 Para usar o mundo medido no jogo: acrescente `mundo=caminho/macaco-infinito/mundo.txt`. O mod grava esse arquivo a cada simulação.

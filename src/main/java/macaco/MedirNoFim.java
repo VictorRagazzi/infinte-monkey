@@ -53,6 +53,7 @@ import net.minecraft.world.phys.Vec3;
  *
  *   /macacofim tiros golens endermans ticks [plataforma]   bolas de neve, cristais, vida do boneco e voo do dragão
  *   /macacofim cavar vezes                                  explosões de creeper até abrir um poço na pedra
+ *   /macacofim queda x y z pocos ticks golem|creeper     mobs soltos em volta de um poço aberto até o portal em x y z
  *   /macacofim parar
  *
  * ESTRAGA o End e um pedaço do céu do mundo normal: use um mundo de teste.
@@ -63,6 +64,7 @@ public class MedirNoFim implements ModInitializer {
     private static final String MARCA = "macaco_medicao";
 
     private Tiros tiros;
+    private Queda queda;
 
     @Override public void onInitialize() {
         CommandRegistrationCallback.EVENT.register((d, c, a) -> d.register(LiteralArgumentBuilder.<CommandSourceStack>literal("macacofim")
@@ -70,6 +72,8 @@ public class MedirNoFim implements ModInitializer {
                 .then(RequiredArgumentBuilder.<CommandSourceStack, String>argument("opcoes", MacacoInfinitoMod.textoLivre())
                         .executes(x -> { rodar(x.getSource(), x.getArgument("opcoes", String.class).trim().split("\\s+")); return 1; }))));
         ServerTickEvents.END_SERVER_TICK.register(s -> {
+            try { if (queda != null && queda.tick()) queda = null; }
+            catch (Exception e) { Medicao.LOG.error("macacofim parou", e); queda = null; }
             if (tiros == null) return;
             try { if (tiros.tick()) tiros = null; }
             catch (Exception e) { Medicao.LOG.error("macacofim parou", e); tiros = null; }
@@ -78,11 +82,13 @@ public class MedirNoFim implements ModInitializer {
 
     private void rodar(CommandSourceStack quem, String[] a) {
         try {
-            if (a[0].equals("parar")) { if (tiros != null) { tiros.terminar(); tiros = null; } }
+            if (a[0].equals("parar")) { if (tiros != null) { tiros.terminar(); tiros = null; } if (queda != null) { queda.terminar(); queda = null; } }
             else if (a[0].equals("cavar")) cavar(quem, Integer.parseInt(a[1]));
+            else if (a[0].equals("queda") && queda == null)
+                queda = new Queda(quem, new BlockPos(Integer.parseInt(a[1]), Integer.parseInt(a[2]), Integer.parseInt(a[3])), Integer.parseInt(a[4]), Integer.parseInt(a[5]), a[6].equals("creeper"));
             else if (a[0].equals("tiros") && tiros == null)
                 tiros = new Tiros(quem, Integer.parseInt(a[1]), Integer.parseInt(a[2]), Long.parseLong(a[3]), a.length > 4 && a[4].equals("plataforma"));
-            else MacacoInfinitoMod.dizer(quem, "Use tiros golens endermans ticks [plataforma], cavar vezes ou parar");
+            else MacacoInfinitoMod.dizer(quem, "Use tiros golens endermans ticks [plataforma], cavar vezes, queda x y z pocos ticks golem|creeper ou parar");
         } catch (Exception e) { Medicao.LOG.error("macacofim", e); MacacoInfinitoMod.dizer(quem, "Erro: " + e); }
     }
 
@@ -144,6 +150,142 @@ public class MedirNoFim implements ModInitializer {
         int y = topo;
         while (y > fundo && n.getBlockState(new BlockPos(x, y - 1, z)).isAir()) y--;
         return y;
+    }
+
+    // ------------------------------------------------------------------ queda no portal
+
+    /**
+     * Abre o poço sobre o portal com explosões sorteadas a até 4 blocos (raioDoPoco) e mantém 60 mobs soltos num
+     * círculo de 24 blocos. Conta quantos entram no portal e quanto tempo os mobs passam em cada distância dele.
+     */
+    private static class Queda {
+        static final int RAIO = 24, MOBS = 60, CAIXA = 20;
+        static final double[] ANEIS = {2, 4, 6, 8, 12, 16, 20, 24};
+        final CommandSourceStack quem;
+        final ServerLevel n, fim;
+        final BlockPos portal;
+        final int pocos, ticks;
+        final boolean creeper;
+        final SplittableRandom s = new SplittableRandom();
+        final List<Mob> mobs = new ArrayList<>();
+        final Map<Mob, Integer> idade = new IdentityHashMap<>();
+        final Map<BlockPos, BlockState> antes = new HashMap<>();
+        final Map<String, Integer> fins = new TreeMap<>();
+        final long[] amostras = new long[ANEIS.length];
+        final BufferedWriter w;
+        final Path csv;
+        int poco = -1, t, explosoes, entraram, chegaramNoFim, topo;
+        boolean pronto;
+
+        Queda(CommandSourceStack quem, BlockPos portal, int pocos, int ticks, boolean creeper) throws IOException {
+            this.quem = quem; this.portal = portal; this.pocos = pocos; this.ticks = ticks; this.creeper = creeper;
+            n = quem.getServer().overworld();
+            fim = quem.getServer().getLevel(Level.END);
+            for (int x = -3; x <= 3; x++) for (int z = -3; z <= 3; z++) n.setChunkForced((portal.getX() >> 4) + x, (portal.getZ() >> 4) + z, true);
+            quem.getServer().tickRateManager().requestGameToSprint(Integer.MAX_VALUE / 2);
+            csv = arquivo("queda-" + (creeper ? "creeper" : "golem"));
+            w = Files.newBufferedWriter(csv);
+            w.write("modo,poco,ticks,explosoes,entraram,chegaramNoFim,outrosFins"); for (double a : ANEIS) w.write(",ate" + (int) a); w.newLine();
+            MacacoInfinitoMod.dizer(quem, "Medindo quedas: " + csv.getFileName());
+        }
+
+        boolean tick() throws IOException {
+            if (!pronto) {
+                for (int x = -RAIO; x <= RAIO; x += 8) for (int z = -RAIO; z <= RAIO; z += 8) if (!n.isPositionEntityTicking(portal.offset(x, 0, z))) return false;
+                topo = 0;
+                for (int x = -CAIXA; x <= CAIXA; x++) for (int z = -CAIXA; z <= CAIXA; z++) topo = Math.max(topo, n.getHeight(Heightmap.Types.WORLD_SURFACE, portal.getX() + x, portal.getZ() + z));
+                for (int x = -1; x <= 1; x++) for (int z = -1; z <= 1; z++) n.setBlock(portal.offset(x, 0, z), Blocks.END_PORTAL.defaultBlockState(), 2);
+                for (BlockPos p : BlockPos.betweenClosed(portal.offset(-CAIXA, -4, -CAIXA), new BlockPos(portal.getX() + CAIXA, topo + 1, portal.getZ() + CAIXA))) antes.put(p.immutable(), n.getBlockState(p));
+                pronto = true;
+                abrirPoco();
+            }
+            t++;
+            for (Iterator<Mob> i = mobs.iterator(); i.hasNext(); ) {
+                Mob m = i.next();
+                double r = Math.hypot(m.getX() - portal.getX() - 0.5, m.getZ() - portal.getZ() - 0.5);
+                if (m.isRemoved() || !m.isAlive()) {
+                    if (m.getRemovalReason() == Entity.RemovalReason.CHANGED_DIMENSION) entraram++;
+                    else fins.merge(m.getLastDamageSource() == null ? "sumiu" : m.getLastDamageSource().getMsgId(), 1, Integer::sum);
+                    i.remove(); idade.remove(m);
+                } else if (r > RAIO || idade.merge(m, 1, Integer::sum) > 24000) { m.discard(); i.remove(); idade.remove(m); }
+                else {
+                    m.setNoActionTime(0);
+                    if (t % 20 == 0) for (int k = 0; k < ANEIS.length; k++) if (r <= ANEIS[k]) { amostras[k]++; break; }
+                }
+            }
+            while (mobs.size() < MOBS) soltar();
+            if (t % 20 == 0) {
+                List<Entity> la = new ArrayList<>();
+                for (Entity e : fim.getAllEntities()) if (e instanceof Mob && e.entityTags().contains(MARCA)) la.add(e);
+                chegaramNoFim += la.size();
+                la.forEach(Entity::discard);
+            }
+            if (t < ticks) return false;
+            escrever();
+            if (poco + 1 >= pocos) { terminar(); return true; }
+            abrirPoco();
+            return false;
+        }
+
+        private void soltar() {
+            while (true) {
+                double ang = s.nextDouble() * 2 * Math.PI, r = RAIO * Math.sqrt(s.nextDouble());
+                int x = (int) Math.floor(portal.getX() + 0.5 + r * Math.cos(ang)), z = (int) Math.floor(portal.getZ() + 0.5 + r * Math.sin(ang));
+                int y = n.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z);
+                // dentro do poço não: o chão dali desceu muito em relação ao original
+                if (r < CAIXA - 1 && !antes.getOrDefault(new BlockPos(x, y + 2, z), Blocks.AIR.defaultBlockState()).getCollisionShape(n, new BlockPos(x, y + 2, z)).isEmpty()) continue;
+                if (!n.getBlockState(new BlockPos(x, y, z)).getFluidState().isEmpty()) continue;
+                Mob m = creeper ? EntityTypes.CREEPER.create(n, EntitySpawnReason.COMMAND) : EntityTypes.SNOW_GOLEM.create(n, EntitySpawnReason.COMMAND);
+                m.snapTo(x + 0.5, y, z + 0.5);
+                m.addTag(MARCA);
+                n.addFreshEntity(m);
+                mobs.add(m); idade.put(m, 0);
+                return;
+            }
+        }
+
+        /** Poços pares: explode no chão da coluna sorteada. Ímpares: metade delas no ponto mais baixo aonde se desce dali. */
+        private void abrirPoco() throws IOException {
+            poco++; t = 0; explosoes = 0; entraram = 0; chegaramNoFim = 0; fins.clear(); java.util.Arrays.fill(amostras, 0);
+            for (Mob m : mobs) m.discard();
+            mobs.clear(); idade.clear();
+            antes.forEach((p, b) -> { if (n.getBlockState(p) != b) n.setBlock(p, b, 2 | 16); });
+            int px = portal.getX(), pz = portal.getZ(), fundo = portal.getY() - 3;
+            while (explosoes < 20000) {
+                boolean aberto = false;
+                for (int dx = -1; dx <= 1; dx++) for (int dz = -1; dz <= 1; dz++) aberto |= chao(n, px + dx, pz + dz, topo + 1, fundo) == portal.getY() + 1;
+                if (aberto) break;
+                double ang = s.nextDouble() * 2 * Math.PI, r = 4 * Math.sqrt(s.nextDouble());
+                boolean escorrega = poco % 2 == 1 && s.nextBoolean();    // sempre escorregando, o poço pode parar ao lado do portal e nunca abrir
+                int x = (int) Math.floor(px + 0.5 + r * Math.cos(ang)), z = (int) Math.floor(pz + 0.5 + r * Math.sin(ang)), y = chao(n, x, z, topo + 1, fundo);
+                while (escorrega) {
+                    int mx = x, mz = z, my = y;
+                    for (int dx = -1; dx <= 1; dx++) for (int dz = -1; dz <= 1; dz++) {
+                        int outro = chao(n, x + dx, z + dz, topo + 1, fundo);
+                        if (outro < my) { my = outro; mx = x + dx; mz = z + dz; }
+                    }
+                    if (my == y) break;
+                    x = mx; z = mz; y = my;
+                }
+                n.explode(null, x + 0.5, y, z + 0.5, 3, Level.ExplosionInteraction.MOB);
+                explosoes++;
+            }
+            for (ItemEntity i : n.getEntitiesOfClass(ItemEntity.class, new AABB(px - 40, fundo - 40, pz - 40, px + 40, topo + 40, pz + 40))) i.discard();
+            Medicao.LOG.info("Poço " + poco + " aberto com " + explosoes + " explosões");
+        }
+
+        private void escrever() throws IOException {
+            w.write((poco % 2 == 0 ? "solto" : "metade escorrega") + "," + poco + "," + t + "," + explosoes + "," + entraram + "," + chegaramNoFim + "," + fins.toString().replace(",", ";"));
+            for (long a : amostras) w.write("," + a);
+            w.newLine(); w.flush();
+        }
+
+        void terminar() throws IOException {
+            w.close();
+            for (Mob m : mobs) m.discard();
+            for (int x = -3; x <= 3; x++) for (int z = -3; z <= 3; z++) n.setChunkForced((portal.getX() >> 4) + x, (portal.getZ() >> 4) + z, false);
+            Medicao.LOG.info("FIM queda " + csv.getFileName());
+        }
     }
 
     // ------------------------------------------------------------------ End
