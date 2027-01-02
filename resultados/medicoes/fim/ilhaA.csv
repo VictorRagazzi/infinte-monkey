@@ -1,0 +1,77 @@
+inicioTick,fimTick,desfecho,causa,x,y,z
+0,867,MORREU,mob (ender_dragon),3,64,-9
+0,1242,MORREU,mob (ender_dragon),2,64,-8
+0,2900,MORREU,mob (ender_dragon),5,64,7
+0,2900,MORREU,mob (ender_dragon),-2,64,2
+0,4271,MORREU,mob (ender_dragon),1,64,10
+0,4373,MORREU,mob (ender_dragon),-10,64,-6
+0,7052,MORREU,mob (ender_dragon),13,64,-5
+0,7158,MORREU,mob (ender_dragon),-8,64,-8
+0,7158,MORREU,mob (ender_dragon),3,64,10
+0,7584,MORREU,mob (ender_dragon),9,64,-5
+0,7584,MORREU,mob (ender_dragon),5,64,3
+0,7699,MORREU,mob (ender_dragon),-15,65,12
+0,7975,MORREU,mob (ender_dragon),7,64,-9
+0,12526,MORREU,mob (ender_dragon),5,64,-8
+0,12526,MORREU,mob (ender_dragon),4,64,5
+2900,12526,MORREU,mob (ender_dragon),6,64,-6
+0,12632,MORREU,mob (ender_dragon),-3,64,11
+0,14422,MORREU,mob (ender_dragon),-3,64,8
+0,16572,MORREU,mob (ender_dragon),1,64,12
+14422,16572,MORREU,mob (ender_dragon),-1,64,12
+0,18731,MORREU,mob (ender_dragon),7,64,4
+7975,18842,MORREU,mob (ender_dragon),-21,65,3
+4271,19558,MORREU,mob (ender_dragon),-7,64,-1
+0,19665,MORREU,mob (ender_dragon),-15,65,7
+16572,20057,MORREU,mob (ender_dragon),1,64,-9
+19665,21228,MORREU,mob (ender_dragon),-12,65,-8
+18842,21231,MORREU,mob (ender_dragon),-14,65,-9
+20057,23293,MORREU,mob (ender_dragon),-18,65,-8
+0,26173,MORREU,outOfWorld,-63,-69,-77
+0,27153,MORREU,mob (ender_dragon),0,64,9
+12526,27267,MORREU,mob (ender_dragon),-19,65,-2
+0,28596,MORREU,mob (ender_dragon),5,64,-1
+0,28596,MORREU,mob (ender_dragon),6,64,-3
+7052,28707,MORREU,mob (ender_dragon),4,64,11
+7158,30252,MORREU,outOfWorld,-87,-69,96
+0,32621,MORREU,mob (ender_dragon),-6,64,-7
+30252,33514,MORREU,mob (ender_dragon),-10,64,-1
+12526,37223,MORREU,mob (ender_dragon),-7,64,-7
+0,37331,MORREU,mob (ender_dragon),-19,65,6
+0,38650,MORREU,mob (ender_dragon),7,64,-10
+0,39358,MORREU,mob (ender_dragon),2,64,3
+16572,39358,MORREU,mob (ender_dragon),-1,64,-11
+19558,40948,MORREU,outOfWorld,86,-68,18
+0,41820,MORREU,mob (ender_dragon),6,64,-9
+37331,41824,MORREU,mob (ender_dragon),0,64,8
+28596,50121,MORREU,mob (ender_dragon),-2,64,-9
+28596,66710,MORREU,mob (ender_dragon),5,64,7
+41824,66710,MORREU,mob (ender_dragon),-1,64,0
+18731,83890,MORREU,mob (ender_dragon),-9,64,6
+66710,87830,MORREU,mob (ender_dragon),-8,64,-8
+0,88219,MORREU,mob (ender_dragon),1,64,-10
+83890,95486,MORREU,mob (ender_dragon),-3,64,-10
+0,107176,MORREU,mob (ender_dragon),-18,65,3
+87830,107682,MORREU,mob (ender_dragon),-20,65,0
+107176,113918,MORREU,mob (ender_dragon),5,64,0
+0,118813,MORREU,outOfWorld,85,-70,17
+0,127161,MORREU,outOfWorld,-87,-68,64
+7699,127174,MORREU,outOfWorld,-88,-68,62
+26173,127177,MORREU,outOfWorld,-87,-68,63
+113918,145177,MORREU,mob (ender_dragon),-10,64,5
+127177,146068,MORREU,mob (ender_dragon),11,64,2
+127174,149822,MORREU,mob (ender_dragon),-7,64,-5
+127161,153080,MORREU,mob (ender_dragon),11,64,0
+37223,163091,MORREU,mob (ender_dragon),-10,64,-5
+153080,163101,MORREU,mob (ender_dragon),-20,65,3
+0,163705,MORREU,mob (ender_dragon),-4,64,-12
+88219,183227,MORREU,outOfWorld,-59,-69,-81
+183227,183493,MORREU,mob (ender_dragon),-22,65,6
+183493,187801,MORREU,mob (ender_dragon),-15,65,-13
+0,190652,MORREU,mob (ender_dragon),-5,64,-7
+107682,191813,MORREU,mob (ender_dragon),-2,64,6
+118813,197863,MORREU,mob (ender_dragon),-8,64,5
+191813,197868,MORREU,mob (ender_dragon),-18,65,-6
+197863,199206,MORREU,mob (ender_dragon),-18,65,7
+66710,206633,MORREU,outOfWorld,85,-70,17
+867,210677,MORREU,outOfWorld,-87,-68,64

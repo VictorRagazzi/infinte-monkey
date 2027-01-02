@@ -168,6 +168,8 @@ public class TesteMotor {
         certo(g.contains("difusaoDoGolem = 0.1000") && g.contains("vidaDoGolemDias: NÃO MEDIDA") && g.contains("maior que 6.67") && g.contains("menor que 6.25e-06"), "resumo do golem sem mortes");
         String k = String.join("\n", Estatistica.resumoCreeper(new ArrayList<>(), 1_000_000, 0.001, 0.001, 10, 10, 0, 1));
         certo(k.contains("ticksEntreEncontros: NÃO MEDIDO") && k.contains("chanceExplodirNoEncontro: sem dados") && k.contains("menor que 3.00"), "resumo do creeper sem encontros");
+        String cc = String.join("\n", Estatistica.resumoCreeper(List.of(new Estatistica.EncontroMedido("EXPLODIU", true, 3, false), new Estatistica.EncontroMedido("GOLEM_MORREU", false, -1, true)), 1_000_000, 0.001, 0.0005, 10, 10, 5, 1));
+        certo(cc.contains("Encontros no seco: 1 (1 terminados)") && cc.contains("fora da conta: 1") && cc.contains("chanceExplodirNoEncontro = 1.0000") && cc.contains("densidade do meio = 1.571e+05"), "encontro com chuva fica fora da conta");
     }
 
     public static void main(String[] x) throws Exception {

@@ -1,0 +1,22 @@
+golens=15 endermans=70 ticks=300000 plataforma=true golemTicks=4500000
+bolas=0 maiorAltura=0.0
+pilar 42 0 altura=79 grade=true quebras=0 passaram 1.5:0 2.0:0 3.0:0 4.0:0 6.0:0 8.0:0 12.0:0 16.0:0
+pilar 33 24 altura=100 grade=false quebras=0 passaram 1.5:0 2.0:0 3.0:0 4.0:0 6.0:0 8.0:0 12.0:0 16.0:0
+pilar 12 39 altura=91 grade=false quebras=0 passaram 1.5:0 2.0:0 3.0:0 4.0:0 6.0:0 8.0:0 12.0:0 16.0:0
+pilar -13 39 altura=82 grade=true quebras=0 passaram 1.5:0 2.0:0 3.0:0 4.0:0 6.0:0 8.0:0 12.0:0 16.0:0
+pilar -34 24 altura=88 grade=false quebras=0 passaram 1.5:0 2.0:0 3.0:0 4.0:0 6.0:0 8.0:0 12.0:0 16.0:0
+pilar -42 -1 altura=103 grade=false quebras=0 passaram 1.5:0 2.0:0 3.0:0 4.0:0 6.0:0 8.0:0 12.0:0 16.0:0
+pilar -34 -25 altura=94 grade=false quebras=0 passaram 1.5:0 2.0:0 3.0:0 4.0:0 6.0:0 8.0:0 12.0:0 16.0:0
+pilar -13 -40 altura=76 grade=false quebras=0 passaram 1.5:0 2.0:0 3.0:0 4.0:0 6.0:0 8.0:0 12.0:0 16.0:0
+pilar 12 -40 altura=97 grade=false quebras=0 passaram 1.5:0 2.0:0 3.0:0 4.0:0 6.0:0 8.0:0 12.0:0 16.0:0
+pilar 33 -25 altura=85 grade=false quebras=0 passaram 1.5:0 2.0:0 3.0:0 4.0:0 6.0:0 8.0:0 12.0:0 16.0:0
+explosao pega dragao, ponto da ilha: 276 em 600000
+explosao pega dragao, lugar de boneco: 0 em 449992
+dragao HoldingPattern (#0): 227339
+dragao Landing (#3): 18929
+dragao LandingApproach (#2): 29523
+dragao SittingScanning (#6): 21879
+dragao Takeoff (#4): 2330
+endermans mortos: 79
+itens vistos: 1216
+mortes por outOfWorld: 97

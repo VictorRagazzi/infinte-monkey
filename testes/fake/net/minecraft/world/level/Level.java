@@ -16,5 +16,7 @@ public abstract class Level { public static final net.minecraft.resources.Resour
  @SuppressWarnings("unchecked")
  public net.minecraft.world.attribute.EnvironmentAttributeSystem environmentAttributes(){ return new net.minecraft.world.attribute.EnvironmentAttributeSystem(){
   public <V> V getValue(net.minecraft.world.attribute.EnvironmentAttribute<V> a, net.minecraft.world.phys.Vec3 v){ return (V)(Boolean)derrete.test((int)Math.floor(v.x),(int)Math.floor(v.z)); } }; }
- public int getHeight(net.minecraft.world.level.levelgen.Heightmap.Types t,int x,int z){ int y=getMaxY(); while(y>=getMinY()&&getBlockState(new BlockPos(x,y,z)).isAir()) y--; return y+1; }
+ public int getHeight(net.minecraft.world.level.levelgen.Heightmap.Types t,int x,int z){ int y=getMaxY(); while(y>=getMinY()&&livre(getBlockState(new BlockPos(x,y,z)))) y--; return y+1; }
+ // como no jogo: camada de neve não segura o mapa de alturas
+ static boolean livre(BlockState s){ return s.isAir()||s.toString().equals("Block{minecraft:snow}"); }
  public BlockState getBlockState(BlockPos p){ BlockState s=b.get(k(p.x,p.y,p.z)); return s!=null?s:p.y<64?PEDRA:AR; } }

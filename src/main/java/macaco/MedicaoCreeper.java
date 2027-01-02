@@ -29,7 +29,8 @@ class MedicaoCreeper extends MedicaoBonecos {
     private final Grupo creepers;
     private final Map<Mob, Foto> fotos = new IdentityHashMap<>();
     private final List<Estatistica.EncontroMedido> feitos = new ArrayList<>();
-    private long golemTicks, creeperTicks, creeperTicksNoMeio;
+    private long golemTicks, creeperTicks, creeperTicksNoMeio;       // só com tempo seco
+    private long ultimaChuva = -1;
 
     MedicaoCreeper(CommandSourceStack quem, Pedido pedido, Parametros p) {
         super(quem, pedido, p);
@@ -48,13 +49,17 @@ class MedicaoCreeper extends MedicaoBonecos {
     }
 
     @Override String colunas() {
-        return "inicioTick,fimTick,desfecho,golemMorreuNaExplosao,golemX,golemY,golemZ,creeperX,creeperY,creeperZ,profundidade,distanciaMinima";
+        return "inicioTick,fimTick,desfecho,golemMorreuNaExplosao,golemX,golemY,golemZ,creeperX,creeperY,creeperZ,profundidade,distanciaMinima,chuva";
     }
 
     @Override void observar(boolean chovendo) {
-        golemTicks += vidas.size();
-        creeperTicks += creepers.vivos.size();
-        for (Mob c : creepers.vivos) if (noTercoDoMeio(c.getX(), c.getZ())) creeperTicksNoMeio++;
+        // Na chuva o boneco morre em segundos e o substituto pode cair ao lado de um creeper: não é encontro de verdade.
+        if (chovendo) ultimaChuva = medidos;
+        else {
+            golemTicks += vidas.size();
+            creeperTicks += creepers.vivos.size();
+            for (Mob c : creepers.vivos) if (noTercoDoMeio(c.getX(), c.getZ())) creeperTicksNoMeio++;
+        }
 
         // 1) creepers que explodiram: fecham os encontros deles
         for (Mob mob : creepers.vivos) {
@@ -140,10 +145,11 @@ class MedicaoCreeper extends MedicaoBonecos {
     private void anotar(Encontros.Encontro<Vida, Mob> e, String desfecho, boolean morreu, int fundura) {
         SnowGolem g = e.golem.golem;
         Mob c = e.creeper;
-        feitos.add(new Estatistica.EncontroMedido(desfecho, morreu, fundura));
+        boolean chuva = ultimaChuva >= e.inicio;
+        feitos.add(new Estatistica.EncontroMedido(desfecho, morreu, fundura, chuva));
         BlockPos pg = bloco(g.getX(), g.getY(), g.getZ()), pc = bloco(c.getX(), c.getY(), c.getZ());
         escrever(e.inicio + "," + medidos + "," + desfecho + "," + morreu + "," + pg.getX() + "," + pg.getY() + "," + pg.getZ() + ","
-                + pc.getX() + "," + pc.getY() + "," + pc.getZ() + "," + fundura + "," + String.format(java.util.Locale.ROOT, "%.1f", e.minima));
+                + pc.getX() + "," + pc.getY() + "," + pc.getZ() + "," + fundura + "," + String.format(java.util.Locale.ROOT, "%.1f", e.minima) + "," + chuva);
     }
 
     @Override void terminarTudo(boolean chovendo) {
@@ -155,9 +161,10 @@ class MedicaoCreeper extends MedicaoBonecos {
     @Override Supplier<List<String>> resumo(double ticksPorSegundo) {
         List<Estatistica.EncontroMedido> copia = new ArrayList<>(feitos);
         long t = medidos, c = comChuva, g = golemTicks;
-        double densidade = t > 0 ? creeperTicks / (double) t / colunasDaArea() : 0;
+        long secos = t - c;
+        double densidade = secos > 0 ? creeperTicks / (double) secos / colunasDaArea() : 0;
         double meio = 2 * ((2 * pedido.raio() + 1) * 16 / 6) + 1;
-        double noMeio = t > 0 ? creeperTicksNoMeio / (double) t / (meio * meio) : 0;
+        double noMeio = secos > 0 ? creeperTicksNoMeio / (double) secos / (meio * meio) : 0;
         double raio = encontros.entrada;
         return () -> Estatistica.resumoCreeper(copia, g, densidade, noMeio, raio, t, c, ticksPorSegundo);
     }

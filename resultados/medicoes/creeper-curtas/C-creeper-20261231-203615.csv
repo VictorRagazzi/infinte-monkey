@@ -1,0 +1,11 @@
+# x=-32 z=-288 raio=20 golens=10 ticks=40000 semente=20261231
+# mobsAtivos=true
+# enxuto=true
+# raioDoEncontro=10.0 raioDaSeparacao=16.0 dificuldade=NORMAL
+# creeper=24
+inicioTick,fimTick,desfecho,golemMorreuNaExplosao,golemX,golemY,golemZ,creeperX,creeperY,creeperZ,profundidade,distanciaMinima,chuva
+1776,1911,EXPLODIU,false,-157,64,-277,-161,64,-280,5,2.9,false
+4733,4948,EXPLODIU,true,-89,70,-311,-84,70,-309,3,2.8,false
+9649,9900,EXPLODIU,true,69,69,-282,73,69,-280,3,2.8,false
+13723,13884,EXPLODIU,true,-201,64,-256,-203,64,-260,4,2.7,false
+31884,32087,EXPLODIU,false,-120,68,-334,-124,69,-336,3,2.9,false
